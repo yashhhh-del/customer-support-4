@@ -629,11 +629,16 @@ elif page == "📊 Analytics":
             
             # Business unit table
             st.subheader("📋 Detailed Business Unit Stats")
-            st.dataframe(
-                bu_stats.style.background_gradient(cmap='Blues', subset=['Total Queries'])
-                              .background_gradient(cmap='Reds', subset=['Escalation Rate']),
-                use_container_width=True
-            )
+            try:
+                # Try styling with gradient (requires matplotlib)
+                st.dataframe(
+                    bu_stats.style.background_gradient(cmap='Blues', subset=['Total Queries'])
+                                  .background_gradient(cmap='Reds', subset=['Escalation Rate']),
+                    use_container_width=True
+                )
+            except ImportError:
+                # Fallback without styling if matplotlib not available
+                st.dataframe(bu_stats, use_container_width=True)
 
 elif page == "🎫 Tickets":
     st.markdown('<div class="main-header">Ticket Management System</div>', unsafe_allow_html=True)
